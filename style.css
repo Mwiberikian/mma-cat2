@@ -1,0 +1,315 @@
+/* ============================================================
+   Save Our Wildlife — styles.css
+   Palette:  Forest floor greens + warm parchment + amber accent
+   ============================================================ */
+
+/* ── CSS custom properties ── */
+:root {
+  --clr-bg:          #f6f3ec;        /* warm parchment */
+  --clr-surface:     #ffffff;
+  --clr-forest-dark: #1a2e1e;        /* deep forest */
+  --clr-forest-mid:  #2d5a35;        /* mid canopy */
+  --clr-forest-lite: #4c8b55;        /* leaf green */
+  --clr-amber:       #d4820a;        /* amber accent */
+  --clr-amber-hover: #b56c06;
+  --clr-text:        #1a2e1e;
+  --clr-text-muted:  #4a5e4d;
+
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-body:    system-ui, 'Segoe UI', sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+
+  --shadow-card: 0 4px 24px rgba(26, 46, 30, 0.12);
+
+  --max-width: 860px;
+  --gap: clamp(1rem, 4vw, 2rem);
+}
+
+/* ── Reset & base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%;          /* respects user browser settings */
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Accessibility: skip link ── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--clr-amber);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  z-index: 999;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Accessibility: screen-reader only ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Accessible focus ring (keyboard users) ── */
+:focus-visible {
+  outline: 3px solid var(--clr-amber);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  background: var(--clr-forest-dark);
+  padding: 1rem var(--gap);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-mark {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.org-name {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  background: linear-gradient(
+    160deg,
+    var(--clr-forest-dark) 0%,
+    var(--clr-forest-mid) 60%,
+    var(--clr-forest-lite) 100%
+  );
+  color: #fff;
+  text-align: center;
+  padding: clamp(3rem, 8vw, 6rem) var(--gap) clamp(2.5rem, 6vw, 5rem);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+}
+
+/* Signature element: amber underline on the hero title */
+.hero-title::after {
+  content: '';
+  display: block;
+  width: 4rem;
+  height: 4px;
+  background: var(--clr-amber);
+  border-radius: 2px;
+  margin: 0.6rem auto 0;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  opacity: 0.88;
+  max-width: 500px;
+  margin: 0 auto;
+  font-style: italic;
+}
+
+/* ============================================================
+   VIDEO SECTION
+   ============================================================ */
+.video-section {
+  max-width: var(--max-width);
+  margin: clamp(2rem, 5vw, 3.5rem) auto;
+  padding: 0 var(--gap);
+  width: 100%;
+}
+
+/* Responsive 16:9 container */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: var(--clr-forest-dark);  /* placeholder while video loads */
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Hidden state (toggled by JS) */
+.video-wrapper.is-hidden {
+  opacity: 0;
+  transform: scaleY(0.97);
+  pointer-events: none;
+  height: 0;
+  aspect-ratio: unset;
+}
+
+.wildlife-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ── Toggle button ── */
+.btn-row {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--clr-forest-mid);
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  padding: 0.65rem 1.6rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.toggle-btn:hover {
+  background: var(--clr-forest-dark);
+  border-color: var(--clr-forest-lite);
+}
+
+.toggle-btn:active {
+  transform: scale(0.97);
+}
+
+/* State: video visible & playing → show "Hide Video" styling */
+.toggle-btn[aria-pressed="true"] {
+  background: var(--clr-amber);
+}
+.toggle-btn[aria-pressed="true"]:hover {
+  background: var(--clr-amber-hover);
+}
+
+/* ── Description ── */
+.video-description {
+  margin-top: 2rem;
+  background: var(--clr-surface);
+  border-left: 4px solid var(--clr-forest-lite);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-card);
+  font-size: 1.05rem;
+  color: var(--clr-text-muted);
+}
+
+.video-description p + p {
+  margin-top: 0.75rem;
+}
+
+.video-description strong {
+  color: var(--clr-forest-dark);
+}
+
+.inline-link {
+  color: var(--clr-amber);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inline-link:hover {
+  color: var(--clr-amber-hover);
+}
+
+.cta-nudge {
+  font-style: italic;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  margin-top: auto;
+  background: var(--clr-forest-dark);
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 1.25rem var(--gap);
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: clamp(1.8rem, 10vw, 2.8rem);
+  }
+
+  .video-description {
+    padding: 1rem 1.1rem;
+    font-size: 0.97rem;
+  }
+
+  .toggle-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ── Reduced-motion: honour user OS preference ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .video-wrapper,
+  .toggle-btn {
+    transition: none;
+  }
+}
